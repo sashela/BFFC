@@ -14,8 +14,8 @@
   tick(); setInterval(tick, 30000);
 
 
-  // big screens: scale the hero evenly from its 1440 x 870 layout
-  const fit = () => document.documentElement.style.setProperty('--hz', Math.max(1, Math.min(innerWidth / 1440, innerHeight / 870)).toFixed(4));
+  // big screens: scale the hero evenly from its 1440 x 870 layout, led by height (16:9 and 16:10 alike)
+  const fit = () => document.documentElement.style.setProperty('--hz', Math.max(1, Math.min(innerWidth / 1300, innerHeight / 870)).toFixed(4));
   fit(); addEventListener('resize', fit);
 
   // memberships carousel (phones and tablets): opens on Weekly, arrows loop round, turns on its own until touched
