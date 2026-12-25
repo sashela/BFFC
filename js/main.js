@@ -83,6 +83,16 @@
     btn.setAttribute('aria-expanded', open);
   }));
 
+  // 3D gym: fetched only when the visitor scrolls near it, so the first screen stays fast
+  const gym = document.querySelector('[data-gym]');
+  if (gym) {
+    const near = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      near.disconnect(); gym.src = gym.dataset.gym;
+    }, { rootMargin: '80px 0px' });
+    near.observe(gym);
+  }
+
   // rolling headline
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const words = [...document.querySelectorAll('[data-roll] .roll__w')];
