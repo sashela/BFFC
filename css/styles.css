@@ -417,3 +417,13 @@ h2 { margin: 0; font: 800 clamp(36px, 4.2vw, 60px)/.95 var(--display); font-stre
 .gym3d__off { margin: 0; padding: 0 40px 40px; }
 @media (max-width: 1080px) { .gym3d__head { padding: 44px 24px 60px; } }
 @media (max-width: 720px) { .gym3d { padding: 0; } .gym3d__head { margin: 0; padding: 36px 16px 44px; } .gym3d__frame { height: min(76svh, 620px); } }
+
+/* memberships controls on phones: arrows stay round, the three plan buttons share the space between them */
+@media (max-width: 860px) { .plans__arrow { flex: none; } }
+@media (max-width: 480px) {
+  .plans__nav { gap: 8px; }
+  .plans__arrow { width: 48px; height: 48px; }
+  .plans__dots { flex: 1; min-width: 0; gap: 4px; }
+  .plans__dot { flex: 1 1 auto; justify-content: center; padding: 0 4px; }
+}
+@media (max-width: 370px) { .plans__nav { gap: 6px; } .plans__arrow { width: 44px; height: 44px; } }
