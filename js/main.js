@@ -18,7 +18,10 @@
   const fit = () => document.documentElement.style.setProperty('--hz', Math.max(1, Math.min(innerWidth / 1300, innerHeight / 870)).toFixed(4));
   fit(); addEventListener('resize', fit);
 
-  // memberships carousel (phones and tablets): opens on Weekly, arrows loop round, turns on its own until touched
+  // limited-time offers take themselves down once their data-until time has passed
+  document.querySelectorAll('[data-until]').forEach(el => { if (Date.now() >= Date.parse(el.dataset.until)) el.remove(); });
+
+  // memberships carousel (phones and tablets): opens on the offer, or Weekly when there is none, arrows loop round, turns on its own until touched
   const track = document.querySelector('[data-carousel]');
   if (track) {
     const mq = matchMedia('(max-width: 860px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -62,7 +65,7 @@
     const seen = new IntersectionObserver(([en]) => {
       clearInterval(auto); auto = null;
       if (!en.isIntersecting || !mq.matches || touched) return;
-      go(0, false); // every arrival starts on Weekly
+      go(0, false); // every arrival starts on the first card
       if (!still.matches) auto = setInterval(() => go(cur + 1), 5000);
     }, { threshold: .5 });
     const setup = () => {

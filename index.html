@@ -15,6 +15,12 @@
 </head>
 <body>
 <div class="shell">
+  <!-- NEW YEAR OFFER: everything marked data-until removes itself after that moment (js/main.js). To change the end date, change every data-until and the dates in the text. -->
+  <a class="ny-bar" href="#memberships" data-until="2027-02-01T00:00:00+13:00">
+    <span class="ny-bar__big">New Year, no sign-up fee</span>
+    <span class="ny-bar__sub">Join for $17 a week. Ends 31 January.</span>
+    <span class="ny-bar__go">See the offer<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></span>
+  </a>
   <main id="top">
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-h">
@@ -74,6 +80,20 @@
       </div>
 
       <div class="plans" data-carousel tabindex="0" aria-label="Memberships, swipe to see more">
+        <article class="plan plan--ny" data-until="2027-02-01T00:00:00+13:00">
+          <img class="ny__photo" src="images/gym/sunrise-940.webp" width="940" height="940" alt="" loading="lazy">
+          <div class="ny__say">
+            <h3 class="plan__name ny__big">New Year</h3>
+            <p class="ny__big ny__big--hot"><span>No sign-up</span> <span>fee</span></p>
+          </div>
+          <div class="ny__pay">
+            <p class="ny__price"><span class="ny__num">$17</span><span class="ny__was">first payment<br><span class="sr-only">instead of </span><s>$42</s></span></p>
+            <p class="ny__desc">Then $17 a week. Your key fob and set-up are on us, so you save $25.</p>
+            <a class="plan__btn" href="sms:+64223431636">Text 022 343 1636<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+            <p class="ny__terms">New members, until 31 January</p>
+          </div>
+        </article>
+
         <article class="plan">
           <h3 class="plan__name">Casual</h3>
           <p class="plan__price"><span>$12.50</span><small>/visit</small></p>
@@ -133,6 +153,7 @@
               <div class="faq__a" id="faq-1" role="region"><div class="faq__inner"><div class="faq__body">
                 <ul class="faq__chips"><li><b>$17</b> a week</li><li><b>$42</b> to get started</li><li>Pay <b>weekly</b> or <b>fortnightly</b></li></ul>
                 <p>Membership is $17 a week. Your first payment is $42: that's your first week, plus a one-off $25 to get you set up with your key fob and account. After that it's just $17 a week, paid weekly or fortnightly, whichever suits your pay cycle.</p>
+                <p class="faq__offer" data-until="2027-02-01T00:00:00+13:00"><b>New Year offer:</b> new members who join by 31 January skip the $25, so the first payment is $17.</p>
                 <p>The only other charge to know about is $14.95 if a payment bounces. Keep $17 in your account on payment day and you'll never see it. If money's tight, let us know and we'll see if we can figure something out.</p>
               </div></div></div>
             </div>
