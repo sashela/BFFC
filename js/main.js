@@ -40,11 +40,13 @@
     if (!shown) setTimeout(open, 1200);
   }
 
-  // copy the promo code; if the browser refuses, select it so it can be copied by hand
+  // copy the promo code: the modern way, then the older way for in-app browsers that block it; if both fail, leave it selected to copy by hand
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     const code = b.parentElement.querySelector('[data-code]');
-    try { await navigator.clipboard.writeText(code.textContent); b.textContent = 'Copied'; }
-    catch { getSelection().selectAllChildren(code); b.textContent = 'Selected'; }
+    let ok = false;
+    try { await navigator.clipboard.writeText(code.textContent); ok = true; }
+    catch { getSelection().selectAllChildren(code); try { ok = document.execCommand('copy'); } catch { } if (ok) getSelection().removeAllRanges(); }
+    b.textContent = ok ? 'Copied!' : 'Hold to copy';
     setTimeout(() => { b.textContent = 'Copy'; }, 2500);
   }));
 
