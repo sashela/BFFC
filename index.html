@@ -10,17 +10,16 @@
 <meta name="theme-color" content="#0e0e0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+<!-- NEW YEAR OFFER: everything marked data-until removes itself after that moment (js/main.js). To change the end date, change every data-until, data-days and the dates in the text. -->
+<div class="banner" data-until="2027-02-01T00:00:00+13:00">
+  <p><strong>New Year special:</strong> no sign-up fee<span class="banner__more">, so you save $27. Ends 31 January.</span></p>
+  <button type="button" data-open-offer>See the offer</button>
+</div>
 <div class="shell">
-  <!-- NEW YEAR OFFER: everything marked data-until removes itself after that moment (js/main.js). To change the end date, change every data-until and the dates in the text. -->
-  <a class="ny-bar" href="#memberships" data-until="2027-02-01T00:00:00+13:00">
-    <span class="ny-bar__big">New Year, no sign-up fee</span>
-    <span class="ny-bar__sub">Join for $17 a week. Ends 31 January.</span>
-    <span class="ny-bar__go">See the offer<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></span>
-  </a>
   <main id="top">
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-h">
@@ -80,18 +79,19 @@
       </div>
 
       <div class="plans" data-carousel tabindex="0" aria-label="Memberships, swipe to see more">
-        <article class="plan plan--ny" data-until="2027-02-01T00:00:00+13:00">
-          <img class="ny__photo" src="images/gym/sunrise-940.webp" width="940" height="940" alt="" loading="lazy">
-          <div class="ny__say">
-            <h3 class="plan__name ny__big">New Year</h3>
-            <p class="ny__big ny__big--hot"><span>No sign-up</span> <span>fee</span></p>
+        <article class="plan plan--ny" data-name="New Year" data-until="2027-02-01T00:00:00+13:00">
+          <div class="nyc">
+            <h3 class="plan__name nyc__name">New Year special</h3>
+            <p class="nyc__big">Save $27</p>
+            <p class="nyc__price"><b>$17</b> first payment, <s><span class="sr-only">usually </span>$44</s></p>
+            <p class="nyc__line">No sign-up fee and your key fob included, then $17 a week.</p>
+            <p class="code"><span>Enter this code on the form:</span> <b data-code>2027betternewyear</b><button type="button" data-copy aria-label="Copy the code 2027betternewyear">Copy</button></p>
+            <div class="nyc__act">
+              <a class="offer__btn" href="https://oc.debitsuccess.com/DirectEntry/DirectDebitRequest/Form?templateid=f80a4092-568f-4ef7-8df5-36363ce2fce9" target="_blank" rel="noopener">Join now</a>
+              <p>New members only. <span data-days="2027-01-31">Ends 31 January.</span></p>
+            </div>
           </div>
-          <div class="ny__pay">
-            <p class="ny__price"><span class="ny__num">$17</span><span class="ny__was">first payment<br><span class="sr-only">instead of </span><s>$42</s></span></p>
-            <p class="ny__desc">Then $17 a week. Your key fob and set-up are on us, so you save $25.</p>
-            <a class="plan__btn" href="sms:+64223431636">Text 022 343 1636<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
-            <p class="ny__terms">New members, until 31 January</p>
-          </div>
+          <img class="nyc__man" src="images/stock/hero-athlete-cut-700.webp" srcset="images/stock/hero-athlete-cut-700.webp 700w, images/stock/hero-athlete-cut-1200.webp 1200w" sizes="(max-width: 860px) 300px, 520px" width="1200" height="1798" alt="" loading="lazy">
         </article>
 
         <article class="plan">
@@ -116,7 +116,7 @@
             <li>Kids' corner included</li>
             <li>Pay weekly or fortnightly</li>
           </ul>
-          <p class="plan__note">First payment $42, includes your key fob</p>
+          <p class="plan__note">First payment $44, includes your key fob</p>
           <a class="plan__btn" href="https://oc.debitsuccess.com/DirectEntry/DirectDebitRequest/Form?templateid=952c93a4-eb86-4f25-88df-6b8efc694578" target="_blank" rel="noopener">Join weekly<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
         </article>
 
@@ -151,16 +151,16 @@
             <div class="faq__item is-open">
               <h3><button class="faq__q" aria-expanded="true" aria-controls="faq-1"><span class="faq__n">01</span><span class="faq__text">How much does it cost? Are there any other fees?</span><span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></button></h3>
               <div class="faq__a" id="faq-1" role="region"><div class="faq__inner"><div class="faq__body">
-                <ul class="faq__chips"><li><b>$17</b> a week</li><li><b>$42</b> to get started</li><li>Pay <b>weekly</b> or <b>fortnightly</b></li></ul>
-                <p>Membership is $17 a week. Your first payment is $42: that's your first week, plus a one-off $25 to get you set up with your key fob and account. After that it's just $17 a week, paid weekly or fortnightly, whichever suits your pay cycle.</p>
-                <p class="faq__offer" data-until="2027-02-01T00:00:00+13:00"><b>New Year offer:</b> new members who join by 31 January skip the $25, so the first payment is $17.</p>
+                <ul class="faq__chips"><li><b>$17</b> a week</li><li><b>$44</b> to get started</li><li>Pay <b>weekly</b> or <b>fortnightly</b></li></ul>
+                <p>Membership is $17 a week. Your first payment is $44: that's your first week, plus a one-off $27 to get you set up with your key fob and account. After that it's just $17 a week, paid weekly or fortnightly, whichever suits your pay cycle.</p>
+                <p class="faq__offer" data-until="2027-02-01T00:00:00+13:00"><b>New Year offer:</b> new members who join by 31 January skip the $27, so the first payment is $17.</p>
                 <p>The only other charge to know about is $14.95 if a payment bounces. Keep $17 in your account on payment day and you'll never see it. If money's tight, let us know and we'll see if we can figure something out.</p>
               </div></div></div>
             </div>
             <div class="faq__item">
               <h3><button class="faq__q" aria-expanded="false" aria-controls="faq-2"><span class="faq__n">02</span><span class="faq__text">Am I locked into a contract? How do I cancel?</span><span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></button></h3>
               <div class="faq__a" id="faq-2" role="region"><div class="faq__inner"><div class="faq__body">
-                <p>No, there's no long-term contract. Your membership simply rolls on week to week, with no minimum term beyond your first payment. To cancel, email or text us and give 10 days' notice from the day you get in touch. You don't need to come in or fill out a form.</p>
+                <p>No, there's no long-term contract. Your membership simply rolls on week to week, with no minimum term beyond your first payment. To cancel, email or text us and give 14 days' notice from the day you get in touch. You don't need to come in or fill out a form.</p>
                 <p>We'll confirm in writing, so you know your payments have stopped.</p>
               </div></div></div>
             </div>
@@ -259,6 +259,22 @@
     </div>
   </footer>
 </div>
+<!-- NEW YEAR POP-UP: opens by itself once per visit, and again from the banner's button -->
+<dialog class="offer" id="offer" aria-labelledby="offer-h" tabindex="-1" data-until="2027-02-01T00:00:00+13:00">
+  <div class="offer__in">
+    <div class="offer__text">
+      <h2 class="offer__name" id="offer-h">New Year special</h2>
+      <p class="offer__big">Save $27</p>
+      <p class="offer__price"><b>$17</b> first payment, <s><span class="sr-only">usually </span>$44</s></p>
+      <p class="offer__line">No sign-up fee and your key fob included, then $17 a week.</p>
+      <p class="code"><span>Enter this code on the form:</span> <b data-code>2027betternewyear</b><button type="button" data-copy aria-label="Copy the code 2027betternewyear">Copy</button></p>
+      <a class="offer__btn" href="https://oc.debitsuccess.com/DirectEntry/DirectDebitRequest/Form?templateid=f80a4092-568f-4ef7-8df5-36363ce2fce9" target="_blank" rel="noopener">Join now</a>
+      <p class="offer__terms">New members only. <span data-days="2027-01-31">Ends 31 January.</span></p>
+    </div>
+    <img class="offer__man" src="images/stock/hero-athlete-cut-700.webp" srcset="images/stock/hero-athlete-cut-700.webp 700w, images/stock/hero-athlete-cut-1200.webp 1200w" sizes="(max-width: 720px) 300px, 420px" width="1200" height="1798" alt="">
+  </div>
+  <button class="offer__x" type="button" data-close-offer aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
+</dialog>
 <script src="js/main.js"></script>
 </body>
 </html>

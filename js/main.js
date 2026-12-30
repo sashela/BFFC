@@ -21,6 +21,33 @@
   // limited-time offers take themselves down once their data-until time has passed
   document.querySelectorAll('[data-until]').forEach(el => { if (Date.now() >= Date.parse(el.dataset.until)) el.remove(); });
 
+  // days left on the offer, counted by the calendar date in New Zealand wherever the visitor is; changes at midnight there
+  const daysLeft = () => document.querySelectorAll('[data-days]').forEach(el => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(Date.now()).map(x => [x.type, x.value]));
+    const left = Math.round((Date.parse(el.dataset.days) - Date.UTC(p.year, p.month - 1, p.day)) / 864e5);
+    el.innerHTML = left > 1 ? `Ends 31 January, <span class="days">${left} days left.</span>` : left === 1 ? 'Ends tomorrow, 31 January.' : left === 0 ? 'Ends today, 31 January.' : 'Ended 31 January.';
+  });
+  daysLeft(); setInterval(daysLeft, 60000);
+
+  // New Year pop-up: by itself once per visit, any time from the banner
+  const offer = document.getElementById('offer');
+  if (offer) {
+    let shown = false; try { shown = !!sessionStorage.getItem('bf-offer'); } catch { }
+    const open = () => { if (!offer.open && offer.isConnected) { try { sessionStorage.setItem('bf-offer', '1'); } catch { } daysLeft(); offer.showModal(); offer.focus(); } };
+    document.querySelectorAll('[data-open-offer]').forEach(b => b.addEventListener('click', open));
+    offer.querySelector('[data-close-offer]').addEventListener('click', () => offer.close());
+    offer.addEventListener('click', e => { if (e.target === offer) offer.close(); }); // a click outside it
+    if (!shown) setTimeout(open, 1200);
+  }
+
+  // copy the promo code; if the browser refuses, select it so it can be copied by hand
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const code = b.parentElement.querySelector('[data-code]');
+    try { await navigator.clipboard.writeText(code.textContent); b.textContent = 'Copied'; }
+    catch { getSelection().selectAllChildren(code); b.textContent = 'Selected'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 2500);
+  }));
+
   // memberships carousel (phones and tablets): opens on the offer, or Weekly when there is none, arrows loop round, turns on its own until touched
   const track = document.querySelector('[data-carousel]');
   if (track) {
@@ -28,7 +55,7 @@
     const dotsBox = document.querySelector('.plans__dots');
     const cards = () => [...track.children].sort((a, b) => a.offsetLeft - b.offsetLeft);
     let cur = 0, auto = null, touched = false;
-    const name = c => c.querySelector('.plan__name').textContent.trim();
+    const name = c => c.dataset.name || c.querySelector('.plan__name').textContent.trim();
     const paint = () => {
       cards().forEach((c, i) => c.classList.toggle('is-current', i === cur));
       [...dotsBox.children].forEach((d, i) => d.setAttribute('aria-current', i === cur));

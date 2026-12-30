@@ -477,3 +477,99 @@ h2 { margin: 0; font: 800 clamp(36px, 4.2vw, 60px)/.95 var(--display); font-stre
   .plans__arrow { width: 52px; height: 52px; }
 }
 @media (max-width: 370px) { .logo { font-size: 12px; gap: 5px; } .logo--light { font-size: 20px; } .hero .logo__mark { height: 26px; } .pill-nav a { padding: 9px 10px; } .ny-bar { padding-left: 14px; } .ny-bar__sub { font-size: 13.5px; } }
+
+/* ---------- New Year banner and pop-up ---------- */
+:root { --offer: #104fc4; }
+.banner { display: flex; justify-content: center; align-items: center; gap: 20px; min-height: 48px; padding: 0 20px; background: var(--offer); color: #fff; font: 400 15.5px/1.3 var(--display); }
+.banner p { margin: 0; }
+.banner button { flex: none; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #fff; font: 700 15.5px/1 var(--display); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.banner button:hover { text-decoration-thickness: 3px; }
+.banner button:focus-visible { outline: 3px solid #fff; outline-offset: -4px; border-radius: 6px; }
+.banner + .shell .hero { min-height: calc(100svh - 76px); }
+
+.offer { width: min(1040px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 18px; background: var(--offer); color: #fff; font: 400 21px/1.45 var(--display); outline: 0; overflow: hidden; }
+.offer::backdrop { background: rgba(8, 12, 18, .68); }
+.offer__in { position: relative; max-height: calc(100dvh - 24px); overflow: hidden auto; }
+.offer__text { position: relative; z-index: 1; width: 64%; padding: 62px 0 62px 68px; }
+.offer p { margin: 0; }
+.offer__name { font: 700 34px/1.2 var(--display); font-stretch: 100%; letter-spacing: -.01em; text-transform: none; }
+.offer__big { font: 900 clamp(76px, 10.6vw, 112px)/1 var(--display); font-stretch: 112%; letter-spacing: -.03em; white-space: nowrap; }
+.offer .offer__price { display: flex; align-items: baseline; gap: 8px; margin-top: 26px; font-size: 27px; line-height: 1.2; }
+.offer__price b { margin-right: 8px; font-weight: 800; font-size: 62px; line-height: 1; font-stretch: 106%; letter-spacing: -.02em; }
+.offer .offer__line { margin-top: 12px; max-width: 28em; }
+.offer__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 68px; margin: 32px 0 20px; padding: 0 38px; border-radius: 12px; background: #fff; color: #0b3d9c; font: 700 21px/1 var(--display); transition: transform .2s, background .2s, color .2s; }
+.offer__btn:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
+.offer__btn:active { transform: scale(.98); }
+.offer__terms { font-size: 18px; }
+.offer__man { position: absolute; right: 0; bottom: 0; width: auto; max-width: none; height: 106%; -webkit-mask: linear-gradient(90deg, transparent 2%, #000 26%, #000 84%, transparent 98%); mask: linear-gradient(90deg, transparent 2%, #000 26%, #000 84%, transparent 98%); }
+.offer__x { position: absolute; z-index: 2; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; }
+.offer__x svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.offer__x:hover { background: var(--ink); color: #fff; }
+.offer :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+html:has(.offer[open]) { overflow: hidden; }
+@media (max-width: 1000px) and (min-width: 721px) { .offer { font-size: 18px; } .offer__text { padding: 44px 0 44px 40px; } .offer__name { font-size: 27px; } .offer .offer__price { font-size: 21px; } .offer__price b { font-size: 48px; } }
+@media (max-width: 720px) {
+  .banner { justify-content: space-between; gap: 12px; font-size: 14.5px; } .banner button { font-size: 14.5px; } .banner__more { display: none; }
+  .banner + .shell .hero { min-height: 0; }
+  .offer { font-size: 17px; border-radius: 16px; }
+  .offer__text { width: auto; padding: 26px 22px 0; }
+  .offer__name { font-size: 23px; }
+  .offer .offer__big { margin-top: 12px; font-size: clamp(38px, 14.4vw, 96px); }
+  .offer .offer__price { margin-top: 14px; font-size: clamp(16px, 4.8vw, 19px); white-space: nowrap; } .offer__price b { font-size: 44px; }
+  .offer .offer__line { margin-top: 8px; }
+  .offer__btn { width: 100%; min-height: 56px; margin: 18px 0 12px; font-size: 18px; }
+  .offer__terms { font-size: 15px; }
+  .offer__man { position: static; display: block; height: auto; width: 76%; max-width: 320px; margin: 2px auto max(-62%, calc(100dvh - 980px)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .offer[open] { animation: offer-in .35s cubic-bezier(.2, .7, .2, 1); }
+  .offer[open]::backdrop { animation: offer-fade .3s; }
+}
+@keyframes offer-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes offer-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .offer__btn { transition: none; } }
+
+/* the New Year card in Memberships, matching the pop-up */
+.plan--ny { display: block; min-height: 0; padding: 44px 48px; background: var(--offer); font: 400 18px/1.45 var(--display); }
+.plan--ny::before { content: none; }
+.plan--ny p { margin: 0; }
+.nyc { position: relative; z-index: 1; width: 62%; }
+.nyc__name { min-height: 0; font: 700 28px/1.2 var(--display); letter-spacing: -.01em; text-transform: none; }
+.plan--ny .nyc__big { margin-top: 6px; font: 900 clamp(76px, 9.4vw, 136px)/1 var(--display); font-stretch: 112%; letter-spacing: -.03em; white-space: nowrap; }
+.plan--ny .nyc__price { display: flex; align-items: baseline; gap: 8px; margin-top: 18px; font-size: 21px; line-height: 1.2; white-space: nowrap; }
+.nyc__price b { margin-right: 6px; font-weight: 800; font-size: 50px; line-height: 1; font-stretch: 106%; letter-spacing: -.02em; }
+.plan--ny .nyc__line { margin-top: 10px; }
+.nyc__act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 26px; font-size: 16px; }
+.nyc .offer__btn { min-height: 58px; margin: 0; padding: 0 30px; font-size: 18px; text-decoration: none; }
+.nyc .offer__btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.nyc__man { position: absolute; z-index: 0; right: 0; top: -20px; width: 40%; max-width: 520px; height: auto; -webkit-mask: linear-gradient(90deg, transparent 2%, #000 26%, #000 84%, transparent 98%); mask: linear-gradient(90deg, transparent 2%, #000 26%, #000 84%, transparent 98%); }
+@media (max-width: 1080px) and (min-width: 861px) { .plan--ny { padding: 34px 30px; } }
+@media (max-width: 860px) {
+  .plan--ny { display: flex; gap: 0; padding: 26px 22px 0; font-size: 16px; justify-content: flex-start; }
+  .nyc { width: auto; }
+  .nyc__name { font-size: 22px; }
+  .plan--ny .nyc__big { margin-top: 8px; font-size: clamp(32px, 11.5vw, 74px); }
+  .plan--ny .nyc__price { margin-top: 12px; gap: 6px; font-size: clamp(14px, 4.2vw, 18px); } .nyc__price b { margin-right: 4px; font-size: clamp(34px, 10.5vw, 44px); }
+  .nyc__act { gap: 12px; margin-top: 18px; font-size: 14.5px; }
+  .nyc .offer__btn { width: 100%; padding: 0 12px; }
+  .nyc__man { position: relative; top: auto; right: auto; flex: 1 1 0; min-height: 190px; width: 100%; max-width: 300px; margin: 6px auto 0; object-fit: cover; object-position: 50% 0; }
+}
+
+/* promo code with a copy button */
+.offer .code, .plan--ny .code { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; width: fit-content; max-width: 100%; margin-top: 22px; font-size: 16px; line-height: 1.3; }
+.code span { grid-column: 1 / -1; margin-bottom: 8px; }
+.code b { display: flex; align-items: center; min-height: 46px; padding: 0 16px; border: 2px dashed rgba(255,255,255,.75); border-right: 0; border-radius: 10px 0 0 10px; font-weight: 700; font-size: 18px; letter-spacing: .01em; user-select: all; }
+.code button { min-width: 84px; min-height: 46px; padding: 0 14px; border: 2px solid #fff; border-radius: 0 10px 10px 0; background: transparent; color: #fff; font: 700 16px/1 var(--display); cursor: pointer; transition: background .2s, color .2s; }
+.code button:hover { background: #fff; color: #0b3d9c; }
+.code button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.offer__text .offer__btn { margin-top: 20px; }
+.nyc__act { margin-top: 18px; }
+.offer__text { padding-block: 48px; }
+@media (max-width: 860px) { .plan--ny .code { width: 100%; margin-top: 14px; font-size: 14.5px; } .plan--ny .code b { flex: 1; padding: 0 10px; font-size: clamp(13px, 4vw, 17px); } .plan--ny .code button { min-width: 0; padding: 0 10px; font-size: 14.5px; } .nyc__act { margin-top: 12px; } }
+@media (max-width: 720px) { .offer__text { padding: 26px 22px 0; } .offer .code { width: 100%; margin-top: 14px; font-size: 14.5px; } .offer .code b { flex: 1; padding: 0 12px; font-size: clamp(14px, 4.4vw, 18px); } .offer .code button { min-width: 76px; padding: 0 10px; } .offer__text .offer__btn { margin-top: 12px; } }
+@media (max-width: 350px) { .plan--ny { padding-inline: 15px; } .plan--ny .code b { padding: 0 7px; font-size: 13px; letter-spacing: 0; } .plan--ny .code button { padding: 0 7px; font-size: 13px; } }
+.days { white-space: nowrap; }
+.offer .code span, .plan--ny .code span { font-size: 19px; font-weight: 600; }
+@media (max-width: 860px) { .plan--ny .code span { font-size: 16px; } .plan--ny .days { display: block; } }
+@media (max-width: 720px) { .offer .code span { font-size: 17px; } .offer .days { display: block; } }
+@media (max-width: 350px) { .offer .days, .plan--ny .days { display: inline; } }
