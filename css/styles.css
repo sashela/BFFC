@@ -38,15 +38,13 @@ img { display: block; max-width: 100%; }
   grid-template-rows: auto 1fr auto;
 }
 
-/* the athlete, blended into the canvas */
+/* the athlete: the blend, brightness and contrast are baked into the transparent image, so nothing here needs live blending */
 .hero__figure {
   position: absolute; z-index: -1; left: 50%; bottom: 0; height: 100%; width: auto; max-width: none;
   transform: translateX(-46%);
-  mix-blend-mode: multiply;
   -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 4%, rgba(0,0,0,0.067) 9%, rgba(0,0,0,0.25) 14%, rgba(0,0,0,0.5) 19%, rgba(0,0,0,0.75) 24%, rgba(0,0,0,0.933) 29%, rgba(0,0,0,1) 34%, rgba(0,0,0,1) 70%, rgba(0,0,0,0.933) 74.33%, rgba(0,0,0,0.75) 78.67%, rgba(0,0,0,0.5) 83%, rgba(0,0,0,0.25) 87.33%, rgba(0,0,0,0.067) 91.67%, rgba(0,0,0,0) 96%), linear-gradient(to top, rgba(0,0,0,1) 70%, rgba(0,0,0,0.933) 75%, rgba(0,0,0,0.75) 80%, rgba(0,0,0,0.5) 85%, rgba(0,0,0,0.25) 90%, rgba(0,0,0,0.067) 95%, rgba(0,0,0,0) 100%);
   -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, rgba(0,0,0,0) 4%, rgba(0,0,0,0.067) 9%, rgba(0,0,0,0.25) 14%, rgba(0,0,0,0.5) 19%, rgba(0,0,0,0.75) 24%, rgba(0,0,0,0.933) 29%, rgba(0,0,0,1) 34%, rgba(0,0,0,1) 70%, rgba(0,0,0,0.933) 74.33%, rgba(0,0,0,0.75) 78.67%, rgba(0,0,0,0.5) 83%, rgba(0,0,0,0.25) 87.33%, rgba(0,0,0,0.067) 91.67%, rgba(0,0,0,0) 96%), linear-gradient(to top, rgba(0,0,0,1) 70%, rgba(0,0,0,0.933) 75%, rgba(0,0,0,0.75) 80%, rgba(0,0,0,0.5) 85%, rgba(0,0,0,0.25) 90%, rgba(0,0,0,0.067) 95%, rgba(0,0,0,0) 100%);
   mask-composite: intersect;
-  filter: brightness(1.16) contrast(1.22);
 }
 
 /* nav pill */
@@ -78,7 +76,7 @@ h1 { margin: 0; font: 800 clamp(48px, 5.6vw, 84px)/.94 var(--display); font-stre
 
 
 /* bottom-left card pair */
-.cards { grid-column: 1; grid-row: 3; align-self: end; display: grid; grid-template-columns: 1fr; gap: 6px; width: min(240px, 100%); padding: 6px; background: rgba(255,255,255,.55); border-radius: 22px; backdrop-filter: blur(8px); }
+.cards { grid-column: 1; grid-row: 3; align-self: end; display: grid; grid-template-columns: 1fr; gap: 6px; width: min(240px, 100%); padding: 6px; background: rgba(255,255,255,.55); border-radius: 22px; }
 .card { position: relative; overflow: hidden; height: 236px; border-radius: 16px; background: var(--card); color: var(--card-ink); padding: 16px; display: flex; flex-direction: column; }
 .card__big { font: 700 44px/1 var(--display); font-stretch: 104%; letter-spacing: -.02em; }
 .card__sub { margin-top: 8px; font-size: 12.5px; color: var(--card-muted); }
