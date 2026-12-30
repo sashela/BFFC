@@ -398,7 +398,8 @@ h2 { margin: 0; font: 800 clamp(36px, 4.2vw, 60px)/.95 var(--display); font-stre
   .card { height: min(236px, 21vh); }
   .hero__acts .btn, .hero__call { min-height: 44px; }
 }
-@media (max-width: 720px) { .cards { align-self: flex-end; margin: -158px 4px 0 0; } }
+/* phones: the athlete runs right to the bottom edge */
+@media (max-width: 720px) { .hero { padding-bottom: 0; } .cards { align-self: flex-end; margin: -168px 4px 16px 0; } }
 
 /* large screens: the 1440 x 870 composition, scaled evenly (--hz is set by the script: the smaller of width/1440 and height/870) */
 @media (min-width: 1500px) and (min-height: 880px) {
